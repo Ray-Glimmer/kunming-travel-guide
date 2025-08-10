@@ -1,8 +1,14 @@
-# 8.13昆明下午浪漫之旅攻略网页
+# 昆明下午旅行攻略
 
 ## 📋 项目简介
 
-这是一个精心制作的昆明下午旅行攻略网页，专为8月13日的昆明之旅设计。网页包含了详细的行程规划、景点介绍、实用信息和高德地图集成，界面设计美观浪漫，适合情侣出游。
+这是一个精心制作的昆明下午旅行攻略网页，包含了详细的行程规划、景点介绍、实用信息和高德地图集成，界面设计美观浪漫，适合情侣出游。
+
+## 🌐 在线访问
+
+**GitHub Pages**: https://ray-g-wen.github.io/kunming-travel-guide/
+
+直接点击上方链接即可在线查看完整的旅行攻略网页。
 
 ## ✨ 功能特色
 
@@ -42,29 +48,12 @@ npx http-server
 
 然后在浏览器中访问 `http://localhost:8000`
 
-### 3. 远程分享部署
+### 3. GitHub Pages部署
 
-#### 🌐 方案一：Netlify（最简单）
-1. 双击运行 `创建部署包.bat` 创建部署文件
-2. 访问 [Netlify Drop](https://app.netlify.com/drop)
-3. 拖拽 `deploy` 文件夹到页面
-4. 获得全球访问链接
+本项目已部署到GitHub Pages，可以直接在线访问：
+https://ray-g-wen.github.io/kunming-travel-guide/
 
-#### 🚀 方案二：Vercel（最快）
-1. 访问 [Vercel](https://vercel.com/new)
-2. 上传项目文件或连接GitHub
-3. 一键部署，获得高速访问链接
-
-#### 📱 方案三：GitHub Pages（免费）
-1. 创建GitHub仓库
-2. 上传所有文件
-3. 启用GitHub Pages
-4. 获得稳定访问链接
-
-#### 📋 快速部署指南
-- 打开 `一键部署到Netlify.html` 查看详细步骤
-- 打开 `部署到Vercel指南.html` 了解Vercel部署
-- 查看 `部署指南.md` 获取完整说明
+如需本地运行，请按照上述本地查看或本地服务器运行的方法。
 
 ## 🎯 行程安排
 
