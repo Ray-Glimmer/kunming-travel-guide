@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8.13昆明下午浪漫之旅 💕</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- 高德地图API - 使用AMapLoader异步加载（推荐方式） -->
+    <script src="https://webapi.amap.com/loader.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部标题 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="heart">💕</span>
+                    8.13昆明下午浪漫之旅
+                    <span class="heart">💕</span>
+                </h1>
+                <p class="subtitle">为你精心规划的轻松惬意之旅</p>
+                <div class="weather-info">
+                    <div class="weather-card">
+                        <span class="weather-icon">🌤️</span>
+                        <div class="weather-details">
+                            <p class="weather-temp">25°C</p>
+                            <p class="weather-desc">阵雨转阴，微风</p>
+                            <p class="weather-tip">建议携带雨伞，温度适宜</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 行程概览 -->
+        <section class="itinerary-overview">
+            <h2 class="section-title">🗓️ 行程概览</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">14:00-15:30</div>
+                    <div class="timeline-content">
+                        <h3>翠湖公园</h3>
+                        <p>漫步春城绿宝石，感受湖光柳色</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">16:00-17:30</div>
+                    <div class="timeline-content">
+                        <h3>滇池海埂公园</h3>
+                        <p>高原明珠边的浪漫时光</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">18:00-19:00</div>
+                    <div class="timeline-content">
+                        <h3>西山风景区</h3>
+                        <p>俯瞰滇池全景，观赏日落</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 地图展示 -->
+        <section class="map-section">
+            <h2 class="section-title">🗺️ 路线地图</h2>
+            <div id="map-container"></div>
+            <div class="map-info">
+                <p>📍 总路程约25公里 | ⏱️ 预计游玩时间5小时 | 🚗 建议打车或包车</p>
+                <div class="map-buttons">
+                    <button onclick="openAmapRoute()" class="amap-btn">在高德地图中查看</button>
+                    <button onclick="copyRouteInfo()" class="copy-btn">复制路线信息</button>
+                    <button onclick="printItinerary()">打印攻略</button>
+                    <button onclick="shareItinerary()">分享攻略</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 景点详情卡片 -->
+        <section class="attractions">
+            <h2 class="section-title">🌟 精选景点</h2>
+            <div class="cards-container">
+                <!-- 翠湖公园卡片 -->
+                <div class="attraction-card">
+                    <div class="card-image">
+                        <img src="翠湖公园.png" alt="翠湖公园">
+                        <div class="card-badge">免费</div>
+                        <div class="click-hint">🗺️ 点击查看地图</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">翠湖公园</h3>
+                        <p class="card-subtitle">春城绿宝石 · 城中之玉</p>
+                        <div class="card-features">
+                            <span class="feature-tag">🌸 四季花开</span>
+                            <span class="feature-tag">🦆 观鸟胜地</span>
+                            <span class="feature-tag">🏛️ 历史文化</span>
+                        </div>
+                        <p class="card-description">
+                            翠湖公园位于昆明市中心，享有"城中之玉"美称。湖水碧绿，杨柳垂青，亭台楼阁错落有致。阮堤和唐堤将湖分为五个景区，每处都有独特的景观和历史故事。
+                        </p>
+                        <div class="card-tips">
+                            <h4>💡 游玩贴士</h4>
+                            <ul>
+                                <li>建议从湖心亭开始游览</li>
+                                <li>可以在湖边喂鸟拍照</li>
+                                <li>附近有云南大学可顺便参观</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 海埂公园卡片 -->
+                <div class="attraction-card">
+                    <div class="card-image">
+                        <img src="海埂大坝.png" alt="滇池海埂公园">
+                        <div class="card-badge">8元</div>
+                        <div class="click-hint">🗺️ 点击查看地图</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">滇池海埂公园</h3>
+                        <p class="card-subtitle">滇池明珠 · 浪漫海岸</p>
+                        <div class="card-features">
+                            <span class="feature-tag">🌊 湖岸风光</span>
+                            <span class="feature-tag">🚡 索道观景</span>
+                            <span class="feature-tag">💕 情侣圣地</span>
+                        </div>
+                        <p class="card-description">
+                            海埂公园坐落在滇池湖畔，拥有2.5公里的美丽海岸线。这里是观赏滇池全景的最佳地点，也是情侣们最爱的浪漫之地。可以沿着湖岸漫步，感受高原湖泊的壮美。
+                        </p>
+                        <div class="card-tips">
+                            <h4>💡 游玩贴士</h4>
+                            <ul>
+                                <li>最佳拍照时间是下午4-5点</li>
+                                <li>可以乘坐索道前往西山</li>
+                                <li>湖边有很多浪漫的拍照点</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 西山风景区卡片 -->
+                <div class="attraction-card">
+                    <div class="card-image">
+                        <img src="西山龙门.png" alt="西山风景区">
+                        <div class="card-badge">40元</div>
+                        <div class="click-hint">🗺️ 点击查看地图</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">西山风景区</h3>
+                        <p class="card-subtitle">滇池之巅 · 日落胜景</p>
+                        <div class="card-features">
+                            <span class="feature-tag">🏔️ 山顶观景</span>
+                            <span class="feature-tag">🌅 日落美景</span>
+                            <span class="feature-tag">📸 摄影天堂</span>
+                        </div>
+                        <p class="card-description">
+                            西山龙门是昆明的制高点，站在这里可以俯瞰整个滇池和昆明城。傍晚时分，夕阳西下，金光洒在湖面上，是最浪漫的时刻。这里也是拍摄滇池全景的最佳位置。
+                        </p>
+                        <div class="card-tips">
+                            <h4>💡 游玩贴士</h4>
+                            <ul>
+                                <li>建议18:00前到达观看日落</li>
+                                <li>可乘索道上山节省体力</li>
+                                <li>记得带相机记录美好时刻</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 实用信息 -->
+        <section class="practical-info">
+            <h2 class="section-title">📋 实用信息</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🚗 交通建议</h3>
+                    <ul>
+                        <li>建议打车或包车游览，方便灵活</li>
+                        <li>翠湖公园：市中心，交通便利</li>
+                        <li>海埂公园：可乘24路、44路公交</li>
+                        <li>西山龙门：建议乘索道上山</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>💰 费用预算</h3>
+                    <ul>
+                        <li>翠湖公园：免费</li>
+                        <li>海埂公园：8元/人</li>
+                        <li>西山龙门：40元/人</li>
+                        <li>索道费用：单程25元/人</li>
+                        <li>交通费：约50-80元</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>🎒 携带物品</h3>
+                    <ul>
+                        <li>雨伞（8月多雨季节）</li>
+                        <li>相机或手机充电宝</li>
+                        <li>舒适的步行鞋</li>
+                        <li>防晒用品</li>
+                        <li>少量现金和身份证</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>📱 贴心提醒</h3>
+                    <ul>
+                        <li>8月昆明温度适宜，25°C左右</li>
+                        <li>下午可能有阵雨，注意防雨</li>
+                        <li>西山日落时间约19:00</li>
+                        <li>建议提前查看天气预报</li>
+                        <li>记得给女朋友拍美美的照片💕</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 浪漫寄语 -->
+        <section class="romantic-message">
+            <div class="message-content">
+                <h2>💕 浪漫寄语</h2>
+                <p class="romantic-text">
+                    "在春城昆明的午后时光里，与你漫步翠湖，看柳絮飞舞；
+                    在滇池边感受高原湖泊的壮美，看夕阳西下的温柔；
+                    在西山之巅俯瞰这座城市，许下我们的美好愿望。
+                    愿这个下午的每一刻，都成为我们最珍贵的回忆。"
+                </p>
+                <div class="hearts">💕 💖 💕 💖 💕</div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>🌸 为你精心制作的昆明旅行攻略 🌸</p>
+            <p>愿你们有一个美好的下午时光 💕</p>
+        </footer>
+
+        <!-- 反馈按钮 -->
+        <div class="feedback-btn" onclick="window.open('feedback.html', '_blank')">
+            <i class="fas fa-comment-dots"></i>
+            <span>反馈</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

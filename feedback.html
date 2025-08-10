@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>反馈收集 - 昆明旅行攻略</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .rating-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .rating-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #e1e5e9;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .rating-btn:hover,
+        .rating-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .feedback-result {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .feedback-result.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💕 反馈收集</h1>
+            <p>您的意见对我们很重要，请分享您的想法</p>
+        </div>
+
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label for="name">您的称呼</label>
+                <input type="text" id="name" name="name" placeholder="请输入您的称呼">
+            </div>
+
+            <div class="form-group">
+                <label>整体评分 (1-10分)</label>
+                <div class="rating-group">
+                    <span>1</span>
+                    <div class="rating-buttons">
+                        <button type="button" class="rating-btn" data-rating="1">1</button>
+                        <button type="button" class="rating-btn" data-rating="2">2</button>
+                        <button type="button" class="rating-btn" data-rating="3">3</button>
+                        <button type="button" class="rating-btn" data-rating="4">4</button>
+                        <button type="button" class="rating-btn" data-rating="5">5</button>
+                        <button type="button" class="rating-btn" data-rating="6">6</button>
+                        <button type="button" class="rating-btn" data-rating="7">7</button>
+                        <button type="button" class="rating-btn" data-rating="8">8</button>
+                        <button type="button" class="rating-btn" data-rating="9">9</button>
+                        <button type="button" class="rating-btn" data-rating="10">10</button>
+                    </div>
+                    <span>10</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="favorite">最喜欢的部分</label>
+                <select id="favorite" name="favorite">
+                    <option value="">请选择...</option>
+                    <option value="design">整体设计风格</option>
+                    <option value="content">内容详细程度</option>
+                    <option value="photos">真实照片展示</option>
+                    <option value="map">地图导航功能</option>
+                    <option value="timeline">时间安排</option>
+                    <option value="tips">实用贴士</option>
+                    <option value="romantic">浪漫元素</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="improvements">需要改进的地方</label>
+                <textarea id="improvements" name="improvements" placeholder="请详细描述您认为需要改进的地方..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="suggestions">具体建议</label>
+                <textarea id="suggestions" name="suggestions" placeholder="请提供您的具体建议和想法..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="additional">其他意见</label>
+                <textarea id="additional" name="additional" placeholder="还有什么想说的吗？"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">📝 提交反馈</button>
+        </form>
+
+        <div id="feedbackResult" class="feedback-result">
+            <h3>🎉 感谢您的反馈！</h3>
+            <p>您的意见已经记录，我们会认真考虑并进行改进。</p>
+            <div id="feedbackSummary"></div>
+        </div>
+
+        <div class="back-link">
+            <a href="index.html">← 返回旅行攻略</a>
+        </div>
+    </div>
+
+    <script>
+        // 评分按钮交互
+        const ratingButtons = document.querySelectorAll('.rating-btn');
+        let selectedRating = 0;
+
+        ratingButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                selectedRating = parseInt(this.dataset.rating);
+                
+                // 清除所有active状态
+                ratingButtons.forEach(b => b.classList.remove('active'));
+                
+                // 添加active状态到当前及之前的按钮
+                for(let i = 0; i < selectedRating; i++) {
+                    ratingButtons[i].classList.add('active');
+                }
+            });
+        });
+
+        // 表单提交处理
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const feedback = {
+                name: formData.get('name') || '匿名用户',
+                rating: selectedRating,
+                favorite: formData.get('favorite'),
+                improvements: formData.get('improvements'),
+                suggestions: formData.get('suggestions'),
+                additional: formData.get('additional'),
+                timestamp: new Date().toLocaleString('zh-CN')
+            };
+
+            // 保存到本地存储
+            let allFeedback = JSON.parse(localStorage.getItem('travelFeedback') || '[]');
+            allFeedback.push(feedback);
+            localStorage.setItem('travelFeedback', JSON.stringify(allFeedback));
+
+            // 显示结果
+            showFeedbackResult(feedback);
+            
+            // 隐藏表单
+            this.style.display = 'none';
+        });
+
+        function showFeedbackResult(feedback) {
+            const resultDiv = document.getElementById('feedbackResult');
+            const summaryDiv = document.getElementById('feedbackSummary');
+            
+            summaryDiv.innerHTML = `
+                <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 15px; text-align: left;">
+                    <h4>反馈摘要：</h4>
+                    <p><strong>评分：</strong> ${feedback.rating}/10 分</p>
+                    <p><strong>最喜欢：</strong> ${getFavoriteText(feedback.favorite)}</p>
+                    <p><strong>提交时间：</strong> ${feedback.timestamp}</p>
+                    <div style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                        <small>💡 您的反馈已保存在浏览器本地，制作者可以通过开发者工具查看所有反馈。</small>
+                    </div>
+                </div>
+            `;
+            
+            resultDiv.classList.add('show');
+        }
+
+        function getFavoriteText(value) {
+            const options = {
+                'design': '整体设计风格',
+                'content': '内容详细程度',
+                'photos': '真实照片展示',
+                'map': '地图导航功能',
+                'timeline': '时间安排',
+                'tips': '实用贴士',
+                'romantic': '浪漫元素'
+            };
+            return options[value] || '未选择';
+        }
+
+        // 开发者查看反馈的函数（在控制台使用）
+        window.viewAllFeedback = function() {
+            const feedback = JSON.parse(localStorage.getItem('travelFeedback') || '[]');
+            console.table(feedback);
+            return feedback;
+        };
+
+        console.log('💡 开发者提示：在控制台输入 viewAllFeedback() 可查看所有反馈');
+    </script>
+</body>
+</html>
