@@ -6,7 +6,7 @@
 
 ## 🌐 在线访问
 
-**GitHub Pages**: https://ray-g-wen.github.io/kunming-travel-guide/
+**GitHub Pages**: https://ray-glimmer.github.io/kunming-travel-guide/
 
 直接点击上方链接即可在线查看完整的旅行攻略网页。
 
@@ -51,7 +51,7 @@ npx http-server
 ### 3. GitHub Pages部署
 
 本项目已部署到GitHub Pages，可以直接在线访问：
-https://ray-g-wen.github.io/kunming-travel-guide/
+https://ray-glimmer.github.io/kunming-travel-guide/
 
 如需本地运行，请按照上述本地查看或本地服务器运行的方法。
 
